@@ -76,6 +76,12 @@ message SetStrategyRequest {
 
 message SetStrategyResponse {}
 
+message SetJitoProxyRequest {
+  bool enabled = 1;
+}
+
+message SetJitoProxyResponse {}
+
 // Request for available block engine endpoints.
 message GetBlockEngineEndpointRequest {}
 
@@ -124,4 +130,9 @@ service BlockEngineValidator {
 
   // Set the scheduling strategy for this validator session.
   rpc SetStrategy (SetStrategyRequest) returns (SetStrategyResponse) {}
+
+  // Set Jito proxying for this validator on this engine (default enabled).
+  // Await the reply before SubscribePackets or SubscribeBundles2. Disabled
+  // streams stay open and empty. Existing streams are unaffected.
+  rpc SetJitoProxy (SetJitoProxyRequest) returns (SetJitoProxyResponse) {}
 }
